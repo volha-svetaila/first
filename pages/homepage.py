@@ -20,3 +20,11 @@ class HomePage:
     def check_product_count(self, count):
         monitors = self.driver.find_elements(By.CSS_SELECTOR, ".card")
         assert len(monitors) == count
+
+    def click_laptop(self):
+        laptop_link = self.driver.find_element(By.CSS_SELECTOR, '''[onclick="byCat('notebook')"]''')
+        laptop_link.click()
+
+    def click_macbook_air(self):
+        macbook_air = self.driver.find_element(By.XPATH, "//a[text()='MacBook air']")
+        macbook_air.click()

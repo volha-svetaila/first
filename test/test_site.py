@@ -22,3 +22,12 @@ def test_two_monitors(driver):
     homepage.check_product_count(2)
     # monitors = driver.find_elements(By.CSS_SELECTOR, ".card")
     # assert len(monitors) == 2
+
+def test_macbook_air(driver):
+    homepage = HomePage(driver)
+    homepage.open()
+    homepage.click_laptop()
+    time.sleep(2)
+    homepage.click_macbook_air()
+    product_page = ProductPage(driver)
+    product_page.check_title_is("MacBook air")
